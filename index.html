@@ -1,0 +1,418 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AURA ELITE | Pure Sound, Pure Luxury</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #121212;
+            color: #ffffff;
+            overflow-x: hidden;
+        }
+
+        /* Gradient Text */
+        .gradient-text {
+            background: linear-gradient(135deg, #ffffff 0%, #a855f7 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        /* Floating Animation */
+        @keyframes float {
+            0% { transform: translateY(0px) rotate(0deg); }
+            50% { transform: translateY(-20px) rotate(1deg); }
+            100% { transform: translateY(0px) rotate(0deg); }
+        }
+        .animate-float {
+            animation: float 6s ease-in-out infinite;
+        }
+
+        /* Shine Animation */
+        .btn-shine {
+            position: relative;
+            overflow: hidden;
+        }
+        .btn-shine::after {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: linear-gradient(45deg, transparent, rgba(255,255,255,0.1), transparent);
+            transform: rotate(45deg);
+            transition: 0.5s;
+        }
+        .btn-shine:hover::after {
+            left: 100%;
+            top: 100%;
+        }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: #121212; }
+        ::-webkit-scrollbar-thumb { background: #4B0082; border-radius: 10px; }
+
+        /* Glowing Background */
+        .radial-glow {
+            background: radial-gradient(circle at center, rgba(75, 0, 130, 0.15) 0%, transparent 70%);
+        }
+
+        /* Tooltip & Checkmark Animation */
+        .tooltip {
+            opacity: 0;
+            transform: translateY(10px);
+            transition: all 0.3s ease;
+        }
+        .tooltip.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .check-icon {
+            display: none;
+        }
+        .btn-loading .cart-text { display: none; }
+        .btn-loading .check-icon { display: inline-block; animation: scaleIn 0.3s ease-out forwards; }
+
+        @keyframes scaleIn {
+            from { transform: scale(0); opacity: 0; }
+            to { transform: scale(1.2); opacity: 1; }
+        }
+
+        /* 3D Tilt */
+        .tilt-card {
+            transition: transform 0.3s ease;
+            transform-style: preserve-3d;
+        }
+        .tilt-card:hover {
+            transform: perspective(1000px) rotateX(2deg) rotateY(2deg);
+        }
+    </style>
+</head>
+<body class="selection:bg-purple-500/30">
+
+    <!-- Navigation -->
+    <nav class="fixed w-full z-50 bg-[#121212]/80 backdrop-blur-md border-b border-white/5">
+        <div class="max-w-7xl mx-auto px-6 py-4 flex justify-between items-center">
+            <div class="text-2xl font-bold tracking-tighter gradient-text">AURA.</div>
+            
+            <!-- Desktop Menu -->
+            <div class="hidden md:flex space-x-8 text-sm font-medium text-gray-400 uppercase tracking-widest">
+                <a href="#hero" class="hover:text-white transition-colors">Home</a>
+                <a href="#product" class="hover:text-white transition-colors">Shop</a>
+                <a href="#features" class="hover:text-white transition-colors">Experience</a>
+                <a href="#reviews" class="hover:text-white transition-colors">Reviews</a>
+            </div>
+
+            <div class="flex items-center space-x-4">
+                <button class="text-white hover:text-purple-400 transition-colors">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z"/><path d="M3 6h18"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
+                </button>
+                <button id="menuBtn" class="md:hidden text-white">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><line x1="3" y1="12" x2="21" y2="12"></line><line x1="3" y1="6" x2="21" y2="6"></line><line x1="3" y1="18" x2="21" y2="18"></line></svg>
+                </button>
+            </div>
+        </div>
+        <!-- Mobile Menu -->
+        <div id="mobileMenu" class="hidden md:hidden bg-[#121212] border-b border-white/5 p-6 space-y-4">
+            <a href="#hero" class="block text-gray-400 hover:text-white">Home</a>
+            <a href="#product" class="block text-gray-400 hover:text-white">Shop</a>
+            <a href="#features" class="block text-gray-400 hover:text-white">Experience</a>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="hero" class="relative min-h-screen flex items-center pt-20 overflow-hidden radial-glow">
+        <div class="max-w-7xl mx-auto px-6 grid md:grid-cols-2 gap-12 items-center">
+            <div class="z-10 text-center md:text-left">
+                <span class="inline-block px-4 py-1 rounded-full border border-purple-500/30 text-purple-400 text-xs font-bold tracking-widest uppercase mb-6">Redefining Silence</span>
+                <h1 class="text-5xl md:text-7xl font-bold leading-tight mb-6">
+                    Aura <span class="gradient-text">Elite Gen II</span>
+                </h1>
+                <p class="text-gray-400 text-lg md:text-xl mb-10 max-w-lg leading-relaxed">
+                    Master-grade acoustics meet pure artisanal craftsmanship. Immerse yourself in a sanctuary of sound.
+                </p>
+                <div class="flex flex-col sm:flex-row space-y-4 sm:space-y-0 sm:space-x-4 justify-center md:justify-start">
+                    <a href="#product" class="px-8 py-4 bg-white text-black font-bold rounded-lg hover:bg-gray-200 transition-all transform hover:-translate-y-1 text-center">
+                        Explore the Experience
+                    </a>
+                </div>
+            </div>
+            
+            <!-- Updated Product Image with Unsplash URL and custom Float animation -->
+            <div class="w-full h-[50vh] md:h-auto relative flex justify-center items-center">
+                <div class="absolute w-[300px] h-[300px] bg-purple-600/10 blur-[100px] rounded-full"></div>
+                <div class="relative w-full max-w-[500px] aspect-square animate-float z-10">
+                    <img 
+                        src="https://images.unsplash.com/photo-1518449034400-0b3d81e1b43c?auto=format&fit=crop&w=1000&q=80" 
+                        alt="Premium Headphones" 
+                        class="w-full h-full object-contain drop-shadow-[0_20px_50px_rgba(75,0,130,0.5)] scale-110"
+                        onerror="this.src='https://images.unsplash.com/photo-1505740420928-5e560c06d30e?auto=format&fit=crop&w=1000&q=80'"
+                    />
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Product Section -->
+    <section id="product" class="py-24 bg-black/50">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="grid md:grid-cols-2 gap-16">
+                <!-- Image Gallery -->
+                <div class="space-y-4">
+                    <div class="tilt-card bg-[#1a1a1a] rounded-3xl p-8 border border-white/5 flex justify-center items-center min-h-[400px]">
+                        <img 
+                            id="mainProductImage"
+                            src="https://images.unsplash.com/photo-1518449034400-0b3d81e1b43c?auto=format&fit=crop&w=1000&q=80" 
+                            alt="Aura Elite Detail"
+                            class="max-h-[300px] object-contain"
+                        />
+                    </div>
+                    <div class="grid grid-cols-2 gap-4">
+                        <div class="bg-[#1a1a1a] p-4 rounded-2xl border border-white/5 hover:border-purple-500/50 cursor-pointer transition-all flex justify-center">
+                             <img src="https://images.unsplash.com/photo-1505740420928-5e560c06d30e?auto=format&fit=crop&w=200&q=80" class="h-20 object-contain opacity-60 hover:opacity-100 transition-opacity" />
+                        </div>
+                        <div class="bg-[#1a1a1a] p-4 rounded-2xl border border-white/5 hover:border-purple-500/50 cursor-pointer transition-all flex justify-center">
+                             <img src="https://images.unsplash.com/photo-1484704849700-f032a568e944?auto=format&fit=crop&w=200&q=80" class="h-20 object-contain opacity-60 hover:opacity-100 transition-opacity" />
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Product Details -->
+                <div class="flex flex-col justify-center">
+                    <h2 class="text-4xl font-bold mb-2">Aura Elite Headphones</h2>
+                    <p class="text-purple-500 font-semibold text-2xl mb-6">Rs. 9,999</p>
+                    <p class="text-gray-400 mb-8 leading-relaxed">
+                        Featuring industry-leading noise cancellation and spatial audio technology. Crafted with genuine protein leather and aeronautical-grade aluminum for the ultimate comfort and durability.
+                    </p>
+
+                    <!-- Selection -->
+                    <div class="mb-10">
+                        <p class="text-sm uppercase tracking-widest text-gray-500 mb-4">Select Finish</p>
+                        <div class="flex space-x-4">
+                            <button class="w-10 h-10 rounded-full bg-[#4B0082] border-2 border-white ring-4 ring-purple-500/20"></button>
+                            <button class="w-10 h-10 rounded-full bg-[#333333] border-2 border-transparent hover:border-white/50 transition-all"></button>
+                        </div>
+                    </div>
+
+                    <!-- Add to Bag Button -->
+                    <div class="relative group">
+                        <div id="tooltip" class="tooltip absolute -top-12 left-1/2 -translate-x-1/2 bg-green-500 text-white text-xs py-2 px-4 rounded-lg font-bold shadow-lg shadow-green-500/20">
+                            Added to Bag
+                        </div>
+                        <button id="addToBag" class="btn-shine w-full py-5 rounded-xl bg-gradient-to-r from-[#4B0082] to-[#6a0dad] text-white font-bold text-lg shadow-[0_10px_40px_rgba(75,0,130,0.3)] hover:shadow-[0_15px_50px_rgba(75,0,130,0.5)] transition-all flex items-center justify-center space-x-3">
+                            <span class="cart-text">Add to Bag</span>
+                            <span class="check-icon">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                            </span>
+                        </button>
+                        <div class="absolute -bottom-4 left-0 w-full h-8 bg-purple-600/20 blur-xl -z-10 opacity-0 group-hover:opacity-100 transition-opacity"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Experience / Features -->
+    <section id="features" class="py-24">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="text-center mb-16">
+                <h2 class="text-4xl font-bold mb-4">Precision Engineering</h2>
+                <div class="w-20 h-1 bg-purple-600 mx-auto"></div>
+            </div>
+            <div class="grid md:grid-cols-3 gap-8">
+                <div class="bg-[#1a1a1a] p-10 rounded-3xl border border-white/5 hover:border-purple-500/30 transition-all hover:-translate-y-2 group">
+                    <div class="w-14 h-14 bg-purple-900/30 rounded-2xl flex items-center justify-center text-purple-400 mb-6 group-hover:bg-purple-600 group-hover:text-white transition-all">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 1 10 10 10 10 0 0 1-10 10 10 10 0 0 1-10-10 10 10 0 0 1 10-10z"/><path d="M12 18v-6"/><path d="M12 8h.01"/></svg>
+                    </div>
+                    <h3 class="text-xl font-bold mb-4">Hybrid ANC</h3>
+                    <p class="text-gray-400 leading-relaxed">Cancel out up to 45dB of ambient noise with our proprietary quad-microphone array.</p>
+                </div>
+                <div class="bg-[#1a1a1a] p-10 rounded-3xl border border-white/5 hover:border-purple-500/30 transition-all hover:-translate-y-2 group">
+                    <div class="w-14 h-14 bg-purple-900/30 rounded-2xl flex items-center justify-center text-purple-400 mb-6 group-hover:bg-purple-600 group-hover:text-white transition-all">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="2" y="7" width="16" height="10" rx="2"/><line x1="22" y1="11" x2="22" y2="13"/><line x1="6" y1="11" x2="10" y2="11"/></svg>
+                    </div>
+                    <h3 class="text-xl font-bold mb-4">60H Playback</h3>
+                    <p class="text-gray-400 leading-relaxed">Week-long endurance on a single charge. 10 minutes of charging gives you 5 hours of sound.</p>
+                </div>
+                <div class="bg-[#1a1a1a] p-10 rounded-3xl border border-white/5 hover:border-purple-500/30 transition-all hover:-translate-y-2 group">
+                    <div class="w-14 h-14 bg-purple-900/30 rounded-2xl flex items-center justify-center text-purple-400 mb-6 group-hover:bg-purple-600 group-hover:text-white transition-all">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/></svg>
+                    </div>
+                    <h3 class="text-xl font-bold mb-4">Feather-Light</h3>
+                    <p class="text-gray-400 leading-relaxed">Memory foam earcups that breathe. Designed for long sessions without fatigue.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials Section -->
+    <section id="reviews" class="py-24 bg-[#0a0a0a]">
+        <div class="max-w-7xl mx-auto px-6 overflow-hidden">
+            <h2 class="text-3xl font-bold mb-12 text-center">User Experiences</h2>
+            <div class="flex overflow-x-auto pb-8 space-x-6 snap-x no-scrollbar">
+                <!-- Review Card 1 -->
+                <div class="min-w-[300px] md:min-w-[400px] bg-[#1a1a1a] p-8 rounded-3xl snap-center border border-white/5">
+                    <div class="flex text-yellow-500 mb-4 text-sm">★★★★★</div>
+                    <p class="text-gray-300 italic mb-6">"The ANC is scary good. I can't hear my kids screaming in the same room. Worth every penny for the peace alone."</p>
+                    <div class="flex items-center space-x-4">
+                        <div class="w-10 h-10 rounded-full bg-gradient-to-br from-purple-500 to-indigo-600"></div>
+                        <div>
+                            <p class="font-bold text-sm">Sarah Jenkins</p>
+                            <p class="text-xs text-gray-500">Audio Enthusiast</p>
+                        </div>
+                    </div>
+                </div>
+                <!-- Review Card 2 -->
+                <div class="min-w-[300px] md:min-w-[400px] bg-[#1a1a1a] p-8 rounded-3xl snap-center border border-white/5">
+                    <div class="flex text-yellow-500 mb-4 text-sm">★★★★★</div>
+                    <p class="text-gray-300 italic mb-6">"Build quality is top notch. The aluminum feels premium and the leather is buttery soft. Soundstage is surprisingly wide."</p>
+                    <div class="flex items-center space-x-4">
+                        <div class="w-10 h-10 rounded-full bg-gradient-to-br from-blue-500 to-cyan-600"></div>
+                        <div>
+                            <p class="font-bold text-sm">Marcus Vane</p>
+                            <p class="text-xs text-gray-500">Music Producer</p>
+                        </div>
+                    </div>
+                </div>
+                <!-- Review Card 3 -->
+                <div class="min-w-[300px] md:min-w-[400px] bg-[#1a1a1a] p-8 rounded-3xl snap-center border border-white/5">
+                    <div class="flex text-yellow-500 mb-4 text-sm">★★★★★</div>
+                    <p class="text-gray-300 italic mb-6">"Best headphones I've owned. The battery literally lasts all week for my daily commute and office work."</p>
+                    <div class="flex items-center space-x-4">
+                        <div class="w-10 h-10 rounded-full bg-gradient-to-br from-orange-500 to-red-600"></div>
+                        <div>
+                            <p class="font-bold text-sm">David Chen</p>
+                            <p class="text-xs text-gray-500">Tech Reviewer</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Trust Section -->
+    <section class="py-16 bg-[#121212] border-y border-white/5">
+        <div class="max-w-7xl mx-auto px-6 grid grid-cols-2 md:grid-cols-4 gap-8">
+            <div class="text-center">
+                <div class="text-purple-500 mb-3 flex justify-center">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+                </div>
+                <h4 class="font-bold text-sm mb-1">Secure Checkout</h4>
+                <p class="text-xs text-gray-500">SSL Encrypted</p>
+            </div>
+            <div class="text-center">
+                <div class="text-purple-500 mb-3 flex justify-center">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg>
+                </div>
+                <h4 class="font-bold text-sm mb-1">Fast Delivery</h4>
+                <p class="text-xs text-gray-500">2-3 Business Days</p>
+            </div>
+            <div class="text-center">
+                <div class="text-purple-500 mb-3 flex justify-center">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 1 1-7.6-10.6"/><polyline points="16 12 12 8 8 12"/><line x1="12" y1="16" x2="12" y2="8"/></svg>
+                </div>
+                <h4 class="font-bold text-sm mb-1">30-Day Returns</h4>
+                <p class="text-xs text-gray-500">No Questions Asked</p>
+            </div>
+            <div class="text-center">
+                <div class="text-purple-500 mb-3 flex justify-center">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+                </div>
+                <h4 class="font-bold text-sm mb-1">24/7 Support</h4>
+                <p class="text-xs text-gray-500">Live Human Chat</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="pt-20 pb-10 bg-black text-white">
+        <div class="max-w-7xl mx-auto px-6 grid md:grid-cols-4 gap-12 mb-16">
+            <div class="col-span-2">
+                <div class="text-3xl font-bold gradient-text mb-6">AURA.</div>
+                <p class="text-gray-500 max-w-sm mb-8">Elevating sound to an art form. Join our community of audiophiles and experience the difference.</p>
+                <div class="flex space-x-5">
+                    <a href="#" class="text-gray-400 hover:text-white transition-colors">Instagram</a>
+                    <a href="#" class="text-gray-400 hover:text-white transition-colors">Twitter</a>
+                    <a href="#" class="text-gray-400 hover:text-white transition-colors">Facebook</a>
+                </div>
+            </div>
+            <div>
+                <h5 class="font-bold mb-6 uppercase tracking-widest text-xs">Shop</h5>
+                <ul class="space-y-4 text-gray-500 text-sm">
+                    <li><a href="#" class="hover:text-white transition-colors">Wireless</a></li>
+                    <li><a href="#" class="hover:text-white transition-colors">Accessories</a></li>
+                    <li><a href="#" class="hover:text-white transition-colors">Limited Edition</a></li>
+                </ul>
+            </div>
+            <div>
+                <h5 class="font-bold mb-6 uppercase tracking-widest text-xs">Join the Insider</h5>
+                <form class="relative">
+                    <input type="email" placeholder="Email address" class="w-full bg-[#1a1a1a] border border-white/5 rounded-lg py-3 px-4 focus:outline-none focus:border-purple-500 transition-all text-sm">
+                    <button class="absolute right-2 top-2 bg-white text-black text-xs font-bold py-1.5 px-3 rounded">JOIN</button>
+                </form>
+            </div>
+        </div>
+        <div class="max-w-7xl mx-auto px-6 pt-10 border-t border-white/5 flex flex-col md:row justify-between items-center text-xs text-gray-600 space-y-4 md:space-y-0">
+            <p>&copy; 2024 Aura Acoustics. All rights reserved.</p>
+            <div class="flex space-x-6">
+                <a href="#" class="hover:text-white transition-colors">Privacy Policy</a>
+                <a href="#" class="hover:text-white transition-colors">Terms of Service</a>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Add to Bag Logic
+        const addBtn = document.getElementById('addToBag');
+        const tooltip = document.getElementById('tooltip');
+
+        addBtn.addEventListener('click', () => {
+            // Loading State
+            addBtn.classList.add('btn-loading');
+            
+            // Show Tooltip
+            tooltip.classList.add('active');
+
+            // Reset after 3 seconds
+            setTimeout(() => {
+                tooltip.classList.remove('active');
+                addBtn.classList.remove('btn-loading');
+            }, 3000);
+        });
+
+        // Mobile Menu Toggle
+        const menuBtn = document.getElementById('menuBtn');
+        const mobileMenu = document.getElementById('mobileMenu');
+
+        menuBtn.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+        });
+
+        // Close menu on link click
+        document.querySelectorAll('#mobileMenu a').forEach(link => {
+            link.addEventListener('click', () => mobileMenu.classList.add('hidden'));
+        });
+
+        // Simple Intersection Observer for scroll animations
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('opacity-100');
+                    entry.target.classList.remove('translate-y-10');
+                }
+            });
+        }, { threshold: 0.1 });
+
+        document.querySelectorAll('section > div').forEach(div => {
+            div.classList.add('transition-all', 'duration-1000', 'translate-y-10', 'opacity-0');
+            observer.observe(div);
+        });
+    </script>
+</body>
+</html>
